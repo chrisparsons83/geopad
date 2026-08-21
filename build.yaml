@@ -2,3 +2,9 @@
 include:
   - board: nice_nano_v2
     shield: geopad
+  # Troubleshooting build with USB serial logging. Hurts battery life;
+  # only flash this one while debugging.
+  - board: nice_nano_v2
+    shield: geopad
+    snippet: zmk-usb-logging
+    artifact-name: geopad-nice_nano_v2-zmk-usb-logging
