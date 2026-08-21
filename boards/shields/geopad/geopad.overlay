@@ -36,3 +36,15 @@
             ;
     };
 };
+
+/*
+ * SW6  uses pro_micro D10 -> P0.09  (NFC1)
+ * SW12 uses pro_micro D16 -> P0.10  (NFC2)
+ *
+ * On the nRF52840 those two pins are reserved for the NFC antenna and are
+ * NOT usable as GPIO until the UICR says otherwise, so without this both
+ * switches read as permanently unpressed.
+ */
+&uicr {
+    nfct-pins-as-gpios;
+};
