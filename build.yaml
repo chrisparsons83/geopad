@@ -8,3 +8,10 @@ include:
     shield: geopad
     snippet: zmk-usb-logging
     artifact-name: geopad-nice_nano_v2-zmk-usb-logging
+    # 1KB of log buffer overflows during boot and drops the kscan pin-config
+    # messages; 8KB holds them. The startup delay gives you time to reopen the
+    # serial port after the board re-enumerates, before the backlog flushes.
+    # These live here rather than in geopad.conf because neither symbol exists
+    # without CONFIG_LOG, and the unmet-dependency warning would abort the
+    # non-logging build.
+    cmake-args: -DCONFIG_LOG_BUFFER_SIZE=8192 -DCONFIG_LOG_PROCESS_THREAD_STARTUP_DELAY_MS=8000
