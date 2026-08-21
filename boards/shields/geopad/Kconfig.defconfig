@@ -1,0 +1,6 @@
+if SHIELD_GEOPAD
+
+config ZMK_KEYBOARD_NAME
+    default "GeoPad"
+
+endif

@@ -1,0 +1,38 @@
+/*
+ * GeoPad - 12 key (2x6) direct-wire macropad
+ * nice!nano v2 / nRF52840
+ *
+ * Key positions in the keymap correspond to the ORDER of input-gpios below:
+ *
+ *   pos 0   1   2   3   4   5      <- SW1..SW6   (top row)
+ *   pos 6   7   8   9   10  11     <- SW7..SW12  (bottom row)
+ */
+
+/ {
+    chosen {
+        zmk,kscan = &kscan0;
+    };
+
+    kscan0: kscan_direct {
+        compatible = "zmk,kscan-gpio-direct";
+        wakeup-source;
+
+        input-gpios
+            /* --- top row --- */
+            = <&pro_micro  6 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   /* SW1  - U1 pin 9  - 6/PD7  */
+            , <&pro_micro  8 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   /* SW2  - U1 pin 11 - 8/PB4  */
+            , <&pro_micro 20 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   /* SW3  - U1 pin 19 - A2/PF5 */
+            , <&pro_micro 18 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   /* SW4  - U1 pin 17 - A0/PF7 */
+            , <&pro_micro 14 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   /* SW5  - U1 pin 15 - 14/PB3 */
+            , <&pro_micro 10 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   /* SW6  - U1 pin 13 - 10/PB6 */
+
+            /* --- bottom row --- */
+            , <&pro_micro  7 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   /* SW7  - U1 pin 10 - 7/PE6  */
+            , <&pro_micro  9 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   /* SW8  - U1 pin 12 - 9/PB5  */
+            , <&pro_micro  2 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   /* SW9  - U1 pin 5  - 2/PD1  */
+            , <&pro_micro 19 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   /* SW10 - U1 pin 18 - A1/PF6 */
+            , <&pro_micro 15 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   /* SW11 - U1 pin 16 - 15/PB1 */
+            , <&pro_micro 16 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   /* SW12 - U1 pin 14 - 16/PB2 */
+            ;
+    };
+};

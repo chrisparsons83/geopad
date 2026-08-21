@@ -1,0 +1,26 @@
+/*
+ * GeoPad keymap - STAGE 1 (plain keycodes only)
+ *
+ * Get this working and verify all 12 keys before adding macros,
+ * hold-taps, or the Bluetooth combo layer. See KEYMAP-ADDITIONS.md.
+ */
+
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+
+        default_layer {
+            display-name = "Base";
+            bindings = <
+            /*  1        2        3        4        5        6       */
+                &kp N1   &kp N2   &kp N3   &kp N4   &kp N5   &kp N6
+
+            /*  Undo     Chkpt    Unpin    Start    Align    Guess   */
+                &kp Z    &kp C    &kp LSHFT &kp R   &kp N    &kp SPACE
+            >;
+        };
+    };
+};
